@@ -32,7 +32,7 @@
             "(.*) - Visual Studio Code": "$1",
             "Discord \\| (.*)": "$1",
             "(\\(\\d+\\) )?Discord \\| (.*)": "$1$2",
-            "(.*) | YouTube Music": "$1",
+            "(.*) \\| YouTube Music": "$1",
             "(.*) - Helium": "$1",
             "(.*) - Google Chrome for Testing": "$1"
         },
