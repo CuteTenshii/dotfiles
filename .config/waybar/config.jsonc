@@ -33,7 +33,8 @@
             "Discord \\| (.*)": "$1",
             "(\\(\\d+\\) )?Discord \\| (.*)": "$1$2",
             "(.*) | YouTube Music": "$1",
-            "(.*) - Helium": "$1"
+            "(.*) - Helium": "$1",
+            "(.*) - Google Chrome for Testing": "$1"
         },
         "icon": true,
         "icon-size": 20,
