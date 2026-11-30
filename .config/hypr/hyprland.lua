@@ -322,6 +322,16 @@ hl.window_rule({
     float = false,
 })
 
+hl.window_rule({
+    -- Unreal's popups and notifications are transparent windows that draw their own chrome
+    name  = "no-decor-unreal-popups",
+    match = { class = "^UnrealEditor$", float = true },
+
+    no_blur   = true,
+    no_shadow = true,
+    border_size = 0,
+})
+
 hl.layer_rule({
     name  = "blur-waybar",
     match = { namespace = "waybar" },
