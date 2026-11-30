@@ -10,6 +10,11 @@ configuration {
     matching:            "fuzzy";
     sort:                true;
     sorting-method:      "fzf";
+
+    drun {
+        /* GIO launching (default since 2.1) ignores run-command, which Hyprland sets to "uwsm app" */
+        gio-launch: false;
+    }
 }
 
 @theme "~/.config/rofi/theme.rasi"

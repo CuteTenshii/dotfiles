@@ -38,7 +38,7 @@ Scripts and crons used on my VPS. A `README.md` is included in the folder for mo
 
 - `Win+T`: open kitty
 - `Win+Q`: kill active app
-- `Win+M`: quit Hyprland
+- `Win+M`: quit Hyprland (stops the uwsm session)
 - `Win+E`: launch Dolphin file manager
 - `Win+B`: toggle floating
 - `Win+V`: clipboard history
@@ -74,9 +74,12 @@ Others keybinds are those by default.
 - Fonts: `apple-fonts`, `ttf-apple-emoji`, `ttf-hack-nerd`
 - Waybar icons: `otf-font-awesome`
 - Agent git push hook: `jq`
+- Session manager: `uwsm`
 
 ### Things to do
 
+- Pick **Hyprland (uwsm-managed)** in SDDM. Session env vars live in `.config/uwsm/env` and `env-hyprland`, not in `hyprland.lua`
+- Start the session daemons as systemd user units: `systemctl --user enable hyprpaper waybar swaync cliphist hyprpolkitagent`
 - VSCode keyring: https://code.visualstudio.com/docs/configure/settings-sync#_recommended-configure-the-keyring-to-use-with-vs-code
 - Fix apps list on Dolphin: `sudo ln -s /etc/xdg/menus/plasma-applications.menu /etc/xdg/menus/applications.menu`
 - Fix Dolphin emulator not having access to the Bluetooth adapter when passthough'ing it:

@@ -23,10 +23,20 @@ hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60",  position = "1920x0", s
 ---- MY PROGRAMS ----
 ---------------------
 
+-- Each app gets its own systemd scope, so systemd-oomd can kill one app instead of the whole session
+local function app(cmd)
+    return "uwsm app -- " .. cmd
+end
+
+-- Background daemons go in background.slice so oomd and the scheduler deprioritize them
+local function daemon(cmd)
+    return "uwsm app -s b -- " .. cmd
+end
+
 -- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "dolphin"
-local menu        = "rofi -show drun"
+local terminal    = app("kitty")
+local fileManager = app("dolphin")
+local menu        = "rofi -show drun -run-command 'uwsm app -- {cmd}'"
 
 
 -------------------
@@ -34,19 +44,13 @@ local menu        = "rofi -show drun"
 -------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Autostart/
+-- hyprpaper, waybar, swaync, cliphist and hyprpolkitagent run as systemd user units,
+-- nm-applet and blueman through XDG autostart; only apps with neither are started here
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("swaync")
-    hl.exec_cmd("swayosd-server")
-    hl.exec_cmd("kdeconnect-indicator")
-    hl.exec_cmd("nm-applet")
-    hl.exec_cmd("blueman-applet")
-    hl.exec_cmd("wl-paste --watch cliphist store")
-    hl.exec_cmd("$HOME/go/bin/niri-screen-time -daemon")
-    -- graphical-session.target isn't reached without uwsm, so the agent's unit never starts on its own
-    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd(daemon("swayosd-server"))
+    hl.exec_cmd(daemon("kdeconnect-indicator"))
+    hl.exec_cmd(daemon("$HOME/go/bin/niri-screen-time -daemon"))
 end)
 
 -- Top-level commands run on every config reload, not just at login.
@@ -60,23 +64,8 @@ hl.exec_cmd("XDG_MENU_PREFIX=arch- kbuildsycoca6")
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
--- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
-
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "Breeze-Dark")
-hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-hl.env("MOZ_ENABLE_WAYLAND", "1")
-hl.env("GDK_BACKEND", "wayland,x11,*")
-hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
-hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
-hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
-hl.env("XDG_MENU_PREFIX", "plasma-")
-hl.env("GTK_THEME", "Breeze-Dark")
-hl.env("HYPRSHOT_DIR", os.getenv("HOME") .. "/Pictures/Screenshots")
-hl.env("MANGOHUD", "1")
+-- Set in ~/.config/uwsm/env and env-hyprland: apps started through uwsm get their
+-- environment from the systemd user manager, which never sees hl.env
 
 
 -----------------------
@@ -233,7 +222,8 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exit())
+-- The exit dispatcher pulls Hyprland out from under its clients and forces an unordered shutdown
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("uwsm stop"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("~/.config/rofi/scripts/clipboard"))
