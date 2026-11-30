@@ -48,6 +48,7 @@ Scripts and crons used on my VPS. A `README.md` is included in the folder for mo
 - `Win+N`: open notifications panel
 - `Win+Shift+S`: take a screenshot
 - `Win+.`: copy emoji
+- `Alt+Tab`: switch windows (hold Alt, Tab to cycle, release to pick)
 
 Others keybinds are those by default.
 

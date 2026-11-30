@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Alt+Tab window switcher: names and icons come from each window's desktop entry, not its raw class.
+# Run it without arguments; it starts rofi with itself as a script mode. Releasing Alt focuses the selection.
+set -euo pipefail
+
+if [[ -z ${ROFI_RETV:-} ]]; then
+    exec rofi -show Windows -modi "Windows:$(realpath "$0")" \
+        -theme-str 'mainbox { children: [ inputbar, message, listview ]; }' \
+        -kb-accept-entry '!Alt+Alt_L,!Alt+Alt_R,Return,KP_Enter' \
+        -kb-row-down 'Alt+Tab,Down,Control+n' \
+        -kb-row-up 'Alt+ISO_Left_Tab,Up,Control+p'
+fi
+
+if [[ ${ROFI_RETV:-0} == 1 && -n ${ROFI_INFO:-} ]]; then
+    hyprctl dispatch "hl.dsp.focus({ window = \"address:$ROFI_INFO\" })" >/dev/null
+    exit 0
+fi
+
+# Earlier directories win, matching XDG precedence.
+IFS=: read -ra system_dirs <<<"${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+desktop_files=()
+for dir in "${XDG_DATA_HOME:-$HOME/.local/share}" "${system_dirs[@]}"; do
+    for file in "$dir"/applications/*.desktop; do
+        [[ -e $file ]] && desktop_files+=("$file")
+    done
+done
+
+printf '\0prompt\x1fWindows\n\0markup-rows\x1ftrue\n\0no-custom\x1ftrue\n'
+
+hyprctl clients -j |
+    jq -r '# The focused window goes last so the first row is the previous one, as Alt+Tab expects.
+        sort_by(if .focusHistoryID == 0 then infinite else .focusHistoryID end)[] | select(.mapped and .class != "")
+        | [.address, .class, (.title | gsub("[\t\n]"; " "))] | @tsv' |
+    gawk -F'\t' '
+        function escape(s) {
+            gsub(/&/, "\\&amp;", s); gsub(/</, "\\&lt;", s); gsub(/>/, "\\&gt;", s)
+            return s
+        }
+        BEGIN { suffix_separators[" — "]; suffix_separators[" – "]; suffix_separators[" - "] }
+        NR == FNR { address[++windows] = $1; class[windows] = $2; title[windows] = $3; next }
+        BEGINFILE {
+            in_entry = 0; name = ""; icon = ""; wm_class = ""
+            id = FILENAME; sub(/^.*\//, "", id); sub(/\.desktop$/, "", id)
+        }
+        /^\[/ { in_entry = ($0 == "[Desktop Entry]"); next }
+        in_entry && /^Name=/ && name == "" { name = substr($0, 6) }
+        in_entry && /^Icon=/ && icon == "" { icon = substr($0, 6) }
+        in_entry && /^StartupWMClass=/ && wm_class == "" { wm_class = tolower(substr($0, 16)) }
+        ENDFILE {
+            if (FILENAME != "-" && name != "") {
+                key = tolower(id)
+                if (!(id in by_id)) { by_id[id] = name; icon_by_id[id] = icon }
+                if (!(key in by_lower_id)) { by_lower_id[key] = name; icon_by_lower_id[key] = icon }
+                if (wm_class != "" && !(wm_class in by_wm)) { by_wm[wm_class] = name; icon_by_wm[wm_class] = icon }
+            }
+        }
+        END {
+            for (i = 1; i <= windows; i++) {
+                c = class[i]; lc = tolower(c)
+                if (c in by_id)              { n = by_id[c];        ic = icon_by_id[c] }
+                else if (lc in by_lower_id)  { n = by_lower_id[lc]; ic = icon_by_lower_id[lc] }
+                else if (lc in by_wm)        { n = by_wm[lc];       ic = icon_by_wm[lc] }
+                else                         { n = c;               ic = c }
+                if (ic == "") ic = c
+                t = title[i]
+                # Browsers and editors append their own name, which the bold label already shows.
+                for (sep in suffix_separators) {
+                    tail = sep n
+                    if (length(t) > length(tail) && substr(t, length(t) - length(tail) + 1) == tail)
+                        t = substr(t, 1, length(t) - length(tail))
+                }
+                if (t == "" || t == n)
+                    printf "%s\0display\x1f<b>%s</b>", n, escape(n)
+                else
+                    printf "%s  %s\0display\x1f<b>%s</b>  <span alpha=\"60%%\">%s</span>", n, t, escape(n), escape(t)
+                printf "\x1ficon\x1f%s\x1finfo\x1f%s\x1fmeta\x1f%s %s\n", ic, address[i], c, title[i]
+            }
+        }
+    ' - "${desktop_files[@]}"
