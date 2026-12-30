@@ -45,7 +45,7 @@
         "spacing": 10
     },
     "clock": {
-        "format": "{:%d/%m/%Y %H:%M}",
+        "format": "{:%a %d %b %H:%M}",
         "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
     },
     "cpu": {
@@ -53,7 +53,7 @@
         "tooltip": false
     },
     "memory": {
-        "format": " {used:0.1f}G/{total:0.1f}G ({percentage}%)",
+        "format": " {used:0.1f}G ({percentage}%)",
         "tooltip": false
     },
     "pulseaudio": {
