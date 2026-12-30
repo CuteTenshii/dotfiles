@@ -42,7 +42,7 @@
     },
     "tray": {
         // "icon-size": 21,
-        "spacing": 10
+        "spacing": 8
     },
     "clock": {
         "format": "{:%a %d %b %H:%M}",
