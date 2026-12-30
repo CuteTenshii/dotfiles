@@ -26,6 +26,7 @@
     ],
 
     // Modules configuration
+    // The popups clear __GLX_VENDOR_LIBRARY_NAME, which would make them load the NVIDIA driver
     "hyprland/workspaces": {
         "format": "{name} {windows}",
         "workspace-taskbar": {
@@ -80,14 +81,16 @@
             "car": "",
             "default": ["", "", ""]
         },
-        "on-click": "pwvucontrol",
+        "on-click": "env -u __GLX_VENDOR_LIBRARY_NAME ~/.local/bin/waybar-popup audio",
+        "on-click-right": "pwvucontrol",
         "scroll-step": 2
     },
     "image#cover": {
         "exec": "~/.config/waybar/scripts/media.sh cover",
         "size": 22,
         "signal": 8,
-        "on-click": "playerctl play-pause",
+        "on-click": "env -u __GLX_VENDOR_LIBRARY_NAME ~/.local/bin/waybar-popup media",
+        "on-click-middle": "playerctl play-pause",
         "tooltip": false
     },
     "custom/media": {
@@ -106,7 +109,8 @@
         "escape": true,
         "exec": "~/.config/waybar/scripts/media.sh follow",
         "exec-if": "which playerctl",
-        "on-click": "playerctl play-pause",
+        "on-click": "env -u __GLX_VENDOR_LIBRARY_NAME ~/.local/bin/waybar-popup media",
+        "on-click-middle": "playerctl play-pause",
         "hide-empty-text": true,
         "tooltip": true,
         "tooltip-format": "{text}",
