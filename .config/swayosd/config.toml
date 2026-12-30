@@ -1,0 +1,7 @@
+[server]
+show_percentage = true
+
+# This file replaces /etc/xdg/swayosd/config.toml, so its defaults are repeated
+min_brightness = 5
+keyboard_backlight = true
+duration = 1000
