@@ -28,6 +28,10 @@ It's wired up for:
 
 Config files for my Arch Linux setup, which includes kitty, Hyprland, zsh, waybar.
 
+### `popup`
+
+Media and audio popups for Waybar, written in C++ with Qt. The build steps are under [Things to do](#things-to-do).
+
 ### `vps`
 
 Scripts and crons used on my VPS. A `README.md` is included in the folder for more information.
@@ -75,6 +79,7 @@ Others keybinds are those by default.
 - Fonts: `apple-fonts`, `ttf-apple-emoji`, `ttf-hack-nerd`
 - Waybar icons: `otf-font-awesome`
 - Waybar media cover: `playerctl`, `jq`, `imagemagick`
+- Waybar popups (build): `qt6-base`, `layer-shell-qt`, `libpulse`, `cmake`, `ninja`
 - Agent git push hook: `jq`
 - Session manager: `uwsm`
 
@@ -82,6 +87,12 @@ Others keybinds are those by default.
 
 - Pick **Hyprland (uwsm-managed)** in SDDM. Session env vars live in `.config/uwsm/env` and `env-hyprland`, not in `hyprland.lua`
 - Start the session daemons as systemd user units: `systemctl --user enable hyprpaper waybar swaync cliphist hyprpolkitagent`
+- Build the Waybar popups (again after a Qt update if they stop opening):
+  ```shell
+  cd popup
+  cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX="$HOME/.local"
+  cmake --build build && cmake --install build
+  ```
 - VSCode keyring: https://code.visualstudio.com/docs/configure/settings-sync#_recommended-configure-the-keyring-to-use-with-vs-code
 - Fix apps list on Dolphin: `sudo ln -s /etc/xdg/menus/plasma-applications.menu /etc/xdg/menus/applications.menu`
 - Fix Dolphin emulator not having access to the Bluetooth adapter when passthough'ing it:
