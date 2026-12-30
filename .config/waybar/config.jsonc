@@ -25,6 +25,13 @@
     ],
 
     // Modules configuration
+    "hyprland/workspaces": {
+        "format": "{name} {windows}",
+        "workspace-taskbar": {
+            "enable": true,
+            "icon-size": 16
+        }
+    },
     "hyprland/window": {
         "format": "{}",
         "rewrite": {
