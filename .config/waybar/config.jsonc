@@ -9,6 +9,7 @@
     // Choose the order of the modules
     "modules-left": [
         "hyprland/workspaces",
+        "image#cover",
         "custom/media"
     ],
     "modules-center": [
@@ -82,26 +83,34 @@
         "on-click": "pwvucontrol",
         "scroll-step": 2
     },
+    "image#cover": {
+        "exec": "~/.config/waybar/scripts/media.sh cover",
+        "size": 22,
+        "signal": 8,
+        "on-click": "playerctl play-pause",
+        "tooltip": false
+    },
     "custom/media": {
-        "format": "{icon}  {text}",
+        "format": "{icon}{text}",
         "return-type": "json",
         "max-length": 40,
         "markup": true,
         "format-icons": {
-            "spotify": "<span font_family='Font Awesome 7 Brands'>&#xf1bc;</span>",
-            "firefox": "<span font_family='Font Awesome 7 Brands'>&#xe007;</span>",
-            "YoutubeMusic": "<span font_family='Font Awesome 7 Brands'>&#xf167;</span>",
-            "chromium": "<span font_family='Font Awesome 7 Brands'>&#xf268;</span>",
-            "default": "<span font_family='Font Awesome 7 Free'>&#xf001;</span>"
+            "cover": "",
+            "spotify": "<span font_family='Font Awesome 7 Brands'>&#xf1bc;</span>  ",
+            "firefox": "<span font_family='Font Awesome 7 Brands'>&#xe007;</span>  ",
+            "YoutubeMusic": "<span font_family='Font Awesome 7 Brands'>&#xf167;</span>  ",
+            "chromium": "<span font_family='Font Awesome 7 Brands'>&#xf268;</span>  ",
+            "default": "<span font_family='Font Awesome 7 Free'>&#xf001;</span>  "
         },
         "escape": true,
-        "exec": "playerctl metadata --format '{ \"text\": \"{{ title }} - {{ artist }}\", \"alt\": \"{{ playerName }}\" }' 2> /dev/null",
+        "exec": "~/.config/waybar/scripts/media.sh follow",
         "exec-if": "which playerctl",
         "on-click": "playerctl play-pause",
         "hide-empty-text": true,
         "tooltip": true,
         "tooltip-format": "{text}",
-        "interval": 1
+        "restart-interval": 5
     },
     "custom/notification": {
         "tooltip": false,

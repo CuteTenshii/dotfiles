@@ -82,6 +82,14 @@ button:hover {
     color: #ffffff;
 }
 
+#image.cover {
+    padding-left: 6px;
+}
+
+#custom-media.cover {
+    padding-left: 2px;
+}
+
 #window,
 #workspaces {
     margin: 0 4px;

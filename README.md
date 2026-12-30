@@ -74,6 +74,7 @@ Others keybinds are those by default.
 - Screenshots: `hyprshot`
 - Fonts: `apple-fonts`, `ttf-apple-emoji`, `ttf-hack-nerd`
 - Waybar icons: `otf-font-awesome`
+- Waybar media cover: `playerctl`, `jq`, `imagemagick`
 - Agent git push hook: `jq`
 - Session manager: `uwsm`
 
