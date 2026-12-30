@@ -4,7 +4,7 @@
     // "position": "bottom", // Waybar position (top|bottom|left|right)
     "height": 35, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
-    "spacing": 5, // Gaps between modules
+    "spacing": 4, // Gaps between modules
 
     // Choose the order of the modules
     "modules-left": [
@@ -94,7 +94,7 @@
     "custom/media": {
         "format": "{icon}{text}",
         "return-type": "json",
-        "max-length": 40,
+        "max-length": 50,
         "markup": true,
         "format-icons": {
             "cover": "",
