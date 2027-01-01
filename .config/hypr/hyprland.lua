@@ -15,8 +15,10 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({ output = "DP-1",     mode = "1920x1080@144", position = "0x0",    scale = 1 })
-hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60",  position = "1920x0", scale = 1 })
+-- Matched by description because the DP-* port names change between setups
+hl.monitor({ output = "desc:BNQ BenQ GW2765",                     mode = "2560x1440@59.95", position = "0x0",    scale = 1 })
+hl.monitor({ output = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. G27F",  mode = "1920x1080@144",   position = "2560x0", scale = 1 })
+hl.monitor({ output = "desc:HP Inc. HP E243m",                    mode = "1920x1080@60",    position = "4480x0", scale = 1 })
 
 
 ---------------------
