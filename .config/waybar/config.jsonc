@@ -94,7 +94,6 @@
     "custom/media": {
         "format": "{icon}{text}",
         "return-type": "json",
-        "max-length": 50,
         "markup": true,
         "format-icons": {
             "cover": "",
@@ -111,7 +110,6 @@
         "on-click-middle": "playerctl play-pause",
         "hide-empty-text": true,
         "tooltip": true,
-        "tooltip-format": "{text}",
         "restart-interval": 5
     },
     "custom/notification": {

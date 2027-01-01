@@ -86,6 +86,10 @@ button:hover {
     padding-left: 6px;
 }
 
+#custom-media {
+    font-size: 11px;
+}
+
 #custom-media.cover {
     padding-left: 2px;
 }

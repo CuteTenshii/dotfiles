@@ -7,16 +7,20 @@ cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}/waybar-media"
 state_file="${XDG_RUNTIME_DIR:?}/waybar-media-cover"
 # must match "signal" of image#cover in config.jsonc
 cover_signal=8
+max_line_length=50
 
 set_cover() {
   printf '%s\n' "$1" > "$state_file"
   pkill "-RTMIN+$cover_signal" -x waybar
 }
 
+# waybar's max-length forces a single line, so each line is shortened here
 print_track() {
   local icon="$1" title="$2" artist="$3"
-  jq -nc --arg text "$title${artist:+ - $artist}" --arg icon "$icon" \
-    '{text: $text, alt: $icon, class: $icon}'
+  jq -nc --arg title "$title" --arg artist "$artist" --arg icon "$icon" --argjson max "$max_line_length" '
+    def shorten: if length > $max then .[:$max - 1] + "…" else . end;
+    [$title, $artist] | map(select(. != ""))
+    | {text: (map(shorten) | join("\n")), tooltip: join("\n"), alt: $icon, class: $icon}'
 }
 
 cover_path() {
