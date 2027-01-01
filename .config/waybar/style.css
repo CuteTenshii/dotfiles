@@ -20,7 +20,7 @@ window#waybar.empty .modules-center {
 .modules-center,
 .modules-right {
     background-color: rgba(20, 22, 24, 0.6);
-    border-radius: 9999px;
+    border-radius: 12px;
     padding: 0 6px;
     margin: 6px 6px 0;
 }
