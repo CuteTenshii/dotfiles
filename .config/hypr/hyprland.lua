@@ -58,6 +58,7 @@ end)
 -- Top-level commands run on every config reload, not just at login.
 hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"')
 hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "Breeze-Dark"')
+hl.exec_cmd('gsettings set org.gnome.desktop.interface cursor-theme "breeze_cursors"')
 -- Rebuild the KDE service cache with Arch's menu file so KDE apps get the right menu entries
 hl.exec_cmd("XDG_MENU_PREFIX=arch- kbuildsycoca6")
 
