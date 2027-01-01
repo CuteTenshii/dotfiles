@@ -134,7 +134,7 @@ VolumeRow::VolumeRow(const AudioApp &app, QWidget *parent)
 
     auto *name = new ElidedLabel(theme::textFont(14), theme::text);
     name->setText(app.label);
-    name->setToolTip(app.label.toHtmlEscaped());
+    setPlainToolTip(name, app.label);
     name->setFixedWidth(appNameWidth);
 
     auto *row = static_cast<QHBoxLayout *>(layout());
@@ -240,7 +240,7 @@ void DeviceSection::rebuild(const QList<AudioDevice> &devices)
         auto *button = new DeviceButton(device.label);
         button->setFont(theme::textFont(14));
         button->setFocusPolicy(Qt::TabFocus);
-        button->setToolTip(device.label.toHtmlEscaped());
+        setPlainToolTip(button, device.label);
         button->setChecked(device.isDefault);
         connect(button, &DeviceButton::clicked, m_audio,
                 [this, id = device.id] { m_audio->setDefault(m_direction, id); });

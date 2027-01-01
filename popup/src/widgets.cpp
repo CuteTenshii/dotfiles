@@ -3,6 +3,7 @@
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QTextDocument>
 
 #include <algorithm>
 
@@ -38,6 +39,12 @@ QPainterPath theme::rounded(const QRectF &rect, qreal radius)
     return path;
 }
 
+void setPlainToolTip(QWidget *widget, const QString &text)
+{
+    // Qt guesses the format, and shows entities as is when it finds no tag
+    widget->setToolTip(text.isEmpty() ? QString() : Qt::convertFromPlainText(text, Qt::WhiteSpacePre));
+}
+
 Card::Card(QWidget *parent)
     : QWidget(parent)
 {
@@ -64,7 +71,7 @@ IconButton::IconButton(const QString &icon, const QString &name, QWidget *parent
 void IconButton::setName(const QString &name)
 {
     setAccessibleName(name);
-    setToolTip(name);
+    setPlainToolTip(this, name);
 }
 
 void IconButton::setHighlighted(bool highlighted)

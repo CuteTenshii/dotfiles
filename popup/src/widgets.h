@@ -22,6 +22,9 @@ QFont iconFont(int pixelSize);
 QPainterPath rounded(const QRectF &rect, qreal radius);
 } // namespace theme
 
+/// Shows the text literally, whatever markup it seems to contain.
+void setPlainToolTip(QWidget *widget, const QString &text);
+
 /// Rounded background shared by every popup.
 class Card : public QWidget {
     Q_OBJECT

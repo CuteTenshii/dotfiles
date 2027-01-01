@@ -114,12 +114,12 @@ void MediaCard::refresh()
 
     m_title->setText(!active ? tr("Nothing playing")
                              : state.title.isEmpty() ? tr("Unknown title") : state.title);
-    m_title->setToolTip(state.title.toHtmlEscaped());
+    setPlainToolTip(m_title, state.title);
     m_artist->setText(state.artist);
-    m_artist->setToolTip(state.artist.toHtmlEscaped());
+    setPlainToolTip(m_artist, state.artist);
     m_artist->setVisible(!state.artist.isEmpty());
     m_album->setText(state.album);
-    m_album->setToolTip(state.album.toHtmlEscaped());
+    setPlainToolTip(m_album, state.album);
     m_album->setVisible(!state.album.isEmpty());
 
     m_previous->setEnabled(state.canGoPrevious);
